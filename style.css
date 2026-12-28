@@ -100,17 +100,54 @@ button:active { scale: 0.95; }
   transition: width 0.6s ease;
 }
 
-/* Uçan kalpler */
+/* Sahneler */
+body { transition: background-color 0.8s; }
+body[data-sky="night"]   { background-image: linear-gradient(-45deg, #0b1030, #1d2b64, #3a2f6b, #101840); }
+body[data-sky="sunset"]  { background-image: linear-gradient(-45deg, #ff7e5f, #feb47b, #ff6a88, #7b5ba6); }
+body[data-sky="rain"]    { background-image: linear-gradient(-45deg, #3d4a5c, #5d6d81, #2c3646, #6b7a8f); }
+body[data-sky="morning"] { background-image: linear-gradient(-45deg, #a1e3ff, #fff3b0, #ffd6a5, #bde0fe); }
+body[data-sky="promise"] { background-image: linear-gradient(-45deg, #c9b6ff, #a0c4ff, #e2c6ff, #b8a1f0); }
+body[data-sky="garden"]  { background-image: linear-gradient(-45deg, #d4fc79, #c2f0c2, #ffd1e8, #96e6a1); }
+body[data-sky="candy"]   { background-image: linear-gradient(-45deg, #ffd1ff, #fad0c4, #c2e9fb, #fbc2eb); }
+body[data-sky="sad"]     { background-image: linear-gradient(-45deg, #8e9eab, #b8c6db, #7f8fa6, #a9b7c9); }
+
 #hearts { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 #hearts span { position: absolute; bottom: -40px; animation: float linear forwards; }
-#hearts span.burst { bottom: auto; top: -40px; z-index: 3; animation-name: fall; }
+#hearts span.fall, #hearts span.burst { bottom: auto; top: -40px; animation-name: fall; }
+#hearts span.burst { z-index: 3; }
+#hearts span.twinkle { bottom: auto; animation-name: twinkle; }
+#hearts span.fly { bottom: auto; left: -50px !important; animation-name: fly; }
+#hearts span.rain {
+  bottom: auto; top: -60px; width: 2px; height: 45px;
+  background: linear-gradient(transparent, rgba(220, 235, 255, 0.8));
+  animation-name: fall;
+}
+
+.decor { position: absolute; line-height: 1; white-space: nowrap; }
+.moon { top: 3%; right: 8%; font-size: 70px; animation: bob 5s ease-in-out infinite; }
+.sun { top: 2%; left: 6%; font-size: 80px; animation: spin 14s linear infinite; }
+.rainbow { top: 3%; right: 6%; font-size: 70px; animation: enter 2s both; }
+.sea { bottom: -6px; left: -20px; font-size: 44px; animation: bob 3s ease-in-out infinite; }
+.ferry { bottom: 24px; font-size: 60px; scale: -1 1; animation: sail 14s linear infinite; }
+
+.firework { position: absolute; }
+.firework i {
+  position: absolute; width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor; animation: boom 1.2s ease-out forwards;
+}
 
 @keyframes sky { 0%, 100% { background-position: 0 50%; } 50% { background-position: 100% 50%; } }
 @keyframes enter { from { opacity: 0; transform: translateY(40px) scale(0.94); } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
 @keyframes float { to { transform: translateY(-115vh) rotate(40deg); opacity: 0; } }
-@keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+@keyframes fall { to { transform: translateY(115vh); } }
+@keyframes twinkle { 0%, 100% { opacity: 0; scale: 0.5; } 50% { opacity: 1; scale: 1; } }
+@keyframes fly { to { transform: translate(115vw, -40px); } }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sail { from { left: -80px; } to { left: 100%; } }
+@keyframes boom { from { transform: translateY(0); } to { transform: translateY(-90px); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
