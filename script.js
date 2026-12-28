@@ -1,72 +1,58 @@
-const yesBtn = document.getElementById("yesBtn");
-const yes1Btn = document.getElementById("yes1Btn");
-const noBtn = document.getElementById("noBtn");
-const no1Btn = document.getElementById("no1Btn");
-const nextBtn = document.getElementById("nextBtn");
-const next2Btn = document.getElementById("next2Btn");
-const message = document.getElementById("message");
-const next3Btn = document.getElementById("next3Btn");
-const next4Btn = document.getElementById("next4Btn");
-const next5Btn = document.getElementById("next5Btn");
-const next6Btn = document.getElementById("next6Btn");
-const next7Btn = document.getElementById("next7Btn");
-const reptBtn = document.getElementById("reptBtn");
-const rept2Btn = document.getElementById("rept2Btn");
-const img9 = document.getElementById("img9");
+const story = [
+  "firstPage", "secondPage", "thirdPage", "fourthPage", "fifthPage",
+  "sixthPage", "seventhPage", "eighthPage", "lastPage",
+];
 
+// Hangi buton hangi sayfaya götürüyor
+const routes = {
+  yesBtn: "secondPage",
+  noBtn: "reptPage",
+  nextBtn: "thirdPage",
+  next2Btn: "fourthPage",
+  next3Btn: "fifthPage",
+  next4Btn: "sixthPage",
+  next5Btn: "seventhPage",
+  next6Btn: "eighthPage",
+  next7Btn: "lastPage",
+  no1Btn: "reptPage",
+  reptBtn: "firstPage",
+  rept2Btn: "firstPage",
+};
 
-yesBtn.addEventListener("click", function() {
-  document.getElementById("firstPage").style.display = "none";
-  document.getElementById("secondPage").style.display = "block";
-});
-noBtn.addEventListener("click", function() {
-  document.getElementById("firstPage").style.display = "none";
-  document.getElementById("reptPage").style.display = "block";
-});
-yes1Btn.addEventListener("click", function() {
-  message.textContent = "Oleyyyyy çoook mutlu oldumm! ❤️🥹";
-  document.getElementById("yes1Btn").style.display = "none";
-  document.getElementById("no1Btn").style.display = "none";
-  img9.style.display = "block";
-});
-nextBtn.addEventListener("click", function() {
-  document.getElementById("secondPage").style.display = "none";
-  document.getElementById("thirdPage").style.display = "block";
-});
-next2Btn.addEventListener("click", function() {
-  document.getElementById("thirdPage").style.display = "none";
-  document.getElementById("fourthPage").style.display = "block";
-});
+function showPage(id) {
+  document.querySelector(".page.active").classList.remove("active");
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
 
-next3Btn.addEventListener("click", function() {
-  document.getElementById("fourthPage").style.display = "none";
-  document.getElementById("fifthPage").style.display = "block";
-});
-next4Btn.addEventListener("click", function() {
-  document.getElementById("fifthPage").style.display = "none";
-  document.getElementById("sixthPage").style.display = "block";
-});
-next5Btn.addEventListener("click", function() {
-  document.getElementById("sixthPage").style.display = "none";
-  document.getElementById("seventhPage").style.display = "block";
-});
-next6Btn.addEventListener("click", function() {
-  document.getElementById("seventhPage").style.display = "none";
-  document.getElementById("eighthPage").style.display = "block";
-});
-next7Btn.addEventListener("click", function() {
-  document.getElementById("eighthPage").style.display = "none";
-  document.getElementById("lastPage").style.display = "block";
-});
-reptBtn.addEventListener("click", function() {
-  document.getElementById("reptPage").style.display = "none";
-  document.getElementById("firstPage").style.display = "block";
-});
-rept2Btn.addEventListener("click", function() {
-  document.getElementById("reptPage").style.display = "none";
-  document.getElementById("firstPage").style.display = "block";
-});
-no1Btn.addEventListener("click", function() {
-  document.getElementById("lastPage").style.display = "none";
-  document.getElementById("reptPage").style.display = "block";
+  const step = story.indexOf(id);
+  if (step >= 0) {
+    document.querySelector("#progress span").style.width =
+      (step / (story.length - 1)) * 100 + "%";
+  }
+}
+
+for (const [button, page] of Object.entries(routes)) {
+  document.getElementById(button).addEventListener("click", () => showPage(page));
+}
+
+function addHeart(burst) {
+  const heart = document.createElement("span");
+  const icons = ["❤️", "💕", "💖", "🌸"];
+  heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.fontSize = 14 + Math.random() * 20 + "px";
+  heart.style.animationDuration = (burst ? 2.5 : 7) + Math.random() * 4 + "s";
+  if (burst) heart.className = "burst";
+  heart.addEventListener("animationend", () => heart.remove());
+  document.getElementById("hearts").appendChild(heart);
+}
+
+setInterval(() => { if (!document.hidden) addHeart(false); }, 600);
+
+document.getElementById("yes1Btn").addEventListener("click", () => {
+  document.getElementById("message").textContent = "Oleyyyyy çoook mutlu oldumm! ❤️🥹";
+  document.getElementById("yes1Btn").classList.add("hidden");
+  document.getElementById("no1Btn").classList.add("hidden");
+  document.getElementById("img9").classList.remove("hidden");
+  for (let i = 0; i < 80; i++) setTimeout(() => addHeart(true), i * 40);
 });
